@@ -1,7 +1,7 @@
 package example.ee.bcs.cinemaback.pub.controller;
 
-import example.ee.bcs.cinemaback.pub.persistence.seance.Seance;
-import example.ee.bcs.cinemaback.pub.service.SeanceService;
+import example.ee.bcs.cinemaback.pub.service.seance.dto.SeanceScheduleDto;
+import example.ee.bcs.cinemaback.pub.service.seance.SeanceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,7 +17,7 @@ public class SeanceController {
     private final SeanceService seanceService;
 
     @GetMapping("/all-future")
-    public List<Seance> getAllFutureSeances() {
+    public List<SeanceScheduleDto> getAllFutureSeances() {
         return seanceService.getAllFutureSeances();
     }
 }

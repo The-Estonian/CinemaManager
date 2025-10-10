@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface SeanceRepository extends JpaRepository<Seance, Integer> {
 
-    @Query(value = "SELECT * FROM seance WHERE start_time > NOW()", nativeQuery = true)
+    @Query("SELECT s FROM Seance s WHERE s.startTime > CURRENT_TIMESTAMP")
     List<Seance> getAllFutureSeances();
 }

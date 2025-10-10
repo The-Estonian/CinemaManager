@@ -1,8 +1,8 @@
 package example.ee.bcs.cinemaback.pub.controller;
 
 import example.ee.bcs.cinemaback.pub.persistence.movie.Movie;
-import example.ee.bcs.cinemaback.pub.persistence.seance.Seance;
-import example.ee.bcs.cinemaback.pub.service.MovieService;
+import example.ee.bcs.cinemaback.pub.service.movie.MovieService;
+import example.ee.bcs.cinemaback.pub.service.movie.dto.MovieDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +18,7 @@ public class MovieController {
     private final MovieService movieService;
 
     @GetMapping("/all")
-    public List<Movie> getAllActiveMovies() {
+    public List<MovieDto> getAllActiveMovies() {
         return movieService.returnAllActiveMovies();
     }
 

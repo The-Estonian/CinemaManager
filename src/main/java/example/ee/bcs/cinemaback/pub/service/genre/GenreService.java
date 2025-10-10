@@ -1,7 +1,8 @@
-package example.ee.bcs.cinemaback.pub.service;
+package example.ee.bcs.cinemaback.pub.service.genre;
 
 import example.ee.bcs.cinemaback.pub.persistence.genre.Genre;
 import example.ee.bcs.cinemaback.pub.persistence.genre.GenreRepository;
+import example.ee.bcs.cinemaback.pub.service.genre.dto.GenreDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +12,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class GenreService {
     private final GenreRepository genreRepository;
+    private final GenreMapper genreMapper;
 
-    public List<Genre>returnAllGenres(){
-        return genreRepository.findAll();
+    public List<GenreDto> returnAllGenres() {
+        return genreMapper.toDto(genreRepository.findAll());
     }
 }

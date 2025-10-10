@@ -1,7 +1,8 @@
-package example.ee.bcs.cinemaback.pub.service;
+package example.ee.bcs.cinemaback.pub.service.movie;
 
 import example.ee.bcs.cinemaback.pub.persistence.movie.Movie;
 import example.ee.bcs.cinemaback.pub.persistence.movie.MovieRepository;
+import example.ee.bcs.cinemaback.pub.service.movie.dto.MovieDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +12,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MovieService {
     private final MovieRepository movieRepository;
+    private final MovieMapper movieMapper;
 
-    public List<Movie> returnAllActiveMovies(){
-        return movieRepository.findAllActiveMovies();
+    public List<MovieDto> returnAllActiveMovies() {
+        return movieMapper.toDto(movieRepository.findAllActiveMovies());
     }
 }
