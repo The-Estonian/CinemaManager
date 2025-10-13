@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/changelog/01-cinema_create.sql
+  - include:
+      file: classpath:/db/changelog/02-genre.sql
+  - include:
+      file: classpath:/db/changelog/03-movie.sql
+  - include:
+      file: classpath:/db/changelog/04-room.sql
+  - include:
+      file: classpath:/db/changelog/05-seat.sql
+  - include:
+      file: classpath:/db/changelog/06-seance.sql
+  - include:
+      file: classpath:/db/changelog/07-ticket-types.sql
+  - include:
+      file: classpath:/db/changelog/08-user.sql
+  - include:
+      file: classpath:/db/changelog/09-ticket.sql
+  - include:
+      file: classpath:/db/changelog/10-update-seances-rooms.sql
