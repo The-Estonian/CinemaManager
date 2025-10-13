@@ -29,7 +29,7 @@ The application configuration includes database connection properties. The defau
 application.properties file are set to work with the database that is run using Docker Compose.
 
 ```properties
-spring.datasource.url=jdbc:postgresql://localhost:5435/cinema
+spring.datasource.url=jdbc:postgresql://localhost:5432/cinema
 spring.datasource.username=postgres
 spring.datasource.password=student123
 spring.datasource.driver-class-name=org.postgresql.Driver

@@ -9,11 +9,13 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Data
 public class SeanceScheduleDto implements Serializable {
-
     private Integer seanceId;
     private String roomName;
+    private Integer movieId;
     private String movieTitle;
     private String dateTime;
     private String language;
     private String subtitles;
+    private String movieGenreName;
+    private Integer movieRuntime;
 }

@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    ports:
+      - 5435:5432
+    environment:
+      - POSTGRES_PASSWORD=student123
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=cinema
+
+  frontend:
+    image: itcrafters/cinemafront:part-2-sprint-3
+    pull_policy: always
+    ports:
+      - 80:80
+    extra_hosts:
+      - host.docker.internal:host-gateway

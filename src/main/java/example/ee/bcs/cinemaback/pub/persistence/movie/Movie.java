@@ -1,5 +1,6 @@
 package example.ee.bcs.cinemaback.pub.persistence.movie;
 
+import example.ee.bcs.cinemaback.pub.persistence.genre.Genre;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -17,8 +18,9 @@ public class Movie {
     private Integer id;
 
     @NotNull
-    @Column(name = "genre_id", nullable = false)
-    private Integer genreId;
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "genre_id", nullable = false)
+    private Genre genre;
 
     @NotNull
     @Column(name = "runtime", nullable = false)

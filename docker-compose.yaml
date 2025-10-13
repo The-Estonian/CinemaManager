@@ -11,3 +11,9 @@ services:
       - POSTGRES_PASSWORD=student123
       - POSTGRES_USER=postgres
       - POSTGRES_DB=cinema
+
+  frontend:
+    image: itcrafters/cinemafront:part-2-sprint-3
+    pull_policy: always
+    ports:
+      - 80:80

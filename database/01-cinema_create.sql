@@ -43,7 +43,7 @@ CREATE TABLE room (
 CREATE TABLE seance (
                         id serial  NOT NULL,
                         room varchar(255)  NOT NULL,
-                        movie varchar(255)  NOT NULL,
+                        movie_id serial NOT NULL,
                         start_time timestamp  NOT NULL,
                         language varchar(255)  NOT NULL,
                         subtitles varchar(255)  NOT NULL,
@@ -105,6 +105,14 @@ ALTER TABLE movie ADD CONSTRAINT movie_genre
 --         NOT DEFERRABLE
 --             INITIALLY IMMEDIATE
 -- ;
+
+ALTER TABLE seance ADD CONSTRAINT seance_movie
+    FOREIGN KEY (movie_id)
+        REFERENCES movie (id)
+        NOT DEFERRABLE
+            INITIALLY IMMEDIATE
+;
+
 
 -- Reference: seat_room (table: seat)
 ALTER TABLE seat ADD CONSTRAINT seat_room

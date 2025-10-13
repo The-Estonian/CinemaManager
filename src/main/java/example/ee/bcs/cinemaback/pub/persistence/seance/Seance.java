@@ -1,8 +1,10 @@
 package example.ee.bcs.cinemaback.pub.persistence.seance;
 
+import example.ee.bcs.cinemaback.pub.persistence.movie.Movie;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,8 +25,9 @@ public class Seance {
     private String room;
 
     @NotNull
-    @Column(name = "movie", nullable = false)
-    private String movie;
+    @JoinColumn(name = "movie_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Movie movie;
 
     @NotNull
     @Column(name = "start_time", nullable = false)
