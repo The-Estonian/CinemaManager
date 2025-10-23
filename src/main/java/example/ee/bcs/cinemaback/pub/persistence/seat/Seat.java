@@ -12,7 +12,6 @@ public class Seat {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-
     @Column(name = "room_id")
     private Integer roomId;
 
