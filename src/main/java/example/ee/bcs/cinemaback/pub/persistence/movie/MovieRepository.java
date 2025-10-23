@@ -9,5 +9,4 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
 
     @Query("select m from Movie m where m.status = 'A' order by m.title")
     List<Movie> findAllActiveMovies();
-
 }
