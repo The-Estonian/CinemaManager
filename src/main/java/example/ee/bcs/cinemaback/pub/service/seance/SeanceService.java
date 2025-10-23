@@ -7,6 +7,7 @@ import example.ee.bcs.cinemaback.pub.persistence.seance.SeanceRepository;
 import example.ee.bcs.cinemaback.pub.persistence.ticket.Ticket;
 import example.ee.bcs.cinemaback.pub.persistence.ticket.TicketRepository;
 import example.ee.bcs.cinemaback.pub.service.seance.dto.SeanceScheduleDto;
+import example.ee.bcs.cinemaback.pub.utils.exceptions.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +33,26 @@ public class SeanceService {
     public List<SeanceScheduleDto> findAllSeances() {
         List<Seance> seances = seanceRepository.findAll();
         return getSeanceScheduleDtos(seances);
+    }
+
+    public SeanceScheduleDto findSeance(Integer id) {
+        Seance seance = seanceRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Seance not found"));
+        SeanceScheduleDto seanceScheduleDto = seanceMapper.toScheduleDto(seance);
+
+        Room getRoom = roomRepository.findByName(seanceScheduleDto.getRoomName());
+        seanceScheduleDto.setTotalSeats(getRoom.getRows() * getRoom.getCols());
+
+        List<Ticket> tickets = ticketRepository.findAllBySeance_Id(seanceScheduleDto.getSeanceId());
+        Integer countTickets = 0;
+
+        for (Ticket ticket : tickets) {
+            if (ticket.getSeance().equals(seance)) {
+                countTickets++;
+            }
+        }
+        seanceScheduleDto.setAvailableSeats(getRoom.getRows() * getRoom.getCols() - countTickets);
+
+        return seanceScheduleDto;
     }
 
     private List<SeanceScheduleDto> getSeanceScheduleDtos(List<Seance> seances) {
