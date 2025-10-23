@@ -18,4 +18,6 @@ public class SeanceScheduleDto implements Serializable {
     private String subtitles;
     private String movieGenreName;
     private Integer movieRuntime;
+    private Integer totalSeats;
+    private Integer availableSeats;
 }

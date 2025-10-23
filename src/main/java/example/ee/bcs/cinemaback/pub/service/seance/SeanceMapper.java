@@ -22,6 +22,7 @@ public interface SeanceMapper {
     @Mapping(source = "movie.runtime", target = "movieRuntime")
     @Mapping(source = "room", target = "roomName")
     @Mapping(source = "id", target = "seanceId")
+
     SeanceScheduleDto toScheduleDto(Seance seance);
 
     @Named("instantToDateTime")

@@ -15,4 +15,6 @@ public interface TicketRepository extends JpaRepository<Ticket, Integer> {
 
     @Query("select t from Ticket t where t.userId = ?1 and t.seance.startTime <= ?2 order by t.seance.startTime")
     List<Ticket> getAllExpiredUserTickets(Integer id, Instant startTime);
+
+    List<Ticket> findAllBySeance_Id(Integer seanceId);
 }

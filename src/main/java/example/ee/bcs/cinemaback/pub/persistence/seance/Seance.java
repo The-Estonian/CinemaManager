@@ -4,7 +4,6 @@ import example.ee.bcs.cinemaback.pub.persistence.movie.Movie;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
