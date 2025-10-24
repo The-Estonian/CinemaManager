@@ -22,6 +22,11 @@ public class SeanceService {
         return getSeanceScheduleDtos(seances);
     }
 
+    public List<SeanceScheduleDto> findAllFutureSeancesOfMovie(Integer id) {
+        List<Seance> seances = seanceRepository.findByStartTimeGreaterThanAndMovie_Id((Clock.systemDefaultZone().instant()), id);
+        return getSeanceScheduleDtos(seances);
+    }
+
 
     public List<SeanceScheduleDto> findAllSeances() {
         List<Seance> seances = seanceRepository.findAll();
@@ -31,7 +36,7 @@ public class SeanceService {
     private List<SeanceScheduleDto> getSeanceScheduleDtos(List<Seance> seances) {
         List<SeanceScheduleDto> seanceScheduleDtos = new ArrayList<>();
 
-        for(Seance seance : seances) {
+        for (Seance seance : seances) {
             SeanceScheduleDto seanceScheduleDto = seanceMapper.toScheduleDto(seance);
             seanceScheduleDtos.add(seanceScheduleDto);
         }

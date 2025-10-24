@@ -11,4 +11,5 @@ public interface SeanceRepository extends JpaRepository<Seance, Integer> {
     @Query("select s from Seance s where s.startTime > ?1 and s.status = 'A' order by s.startTime")
     List<Seance> findByStartTimeGreaterThan(Instant startTime);
 
+    List<Seance> findByStartTimeGreaterThanAndMovie_Id(Instant startTimeIsGreaterThan, Integer movieId);
 }
